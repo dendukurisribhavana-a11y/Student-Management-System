@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Student Management System</h1>
+        <p>Manage Student Records Easily</p>
+    </header>
+
+    <section class="form-section">
+
+        <h2>Add New Student</h2>
+
+        <form action="/add" method="POST">
+
+            <input type="text" name="name"
+            placeholder="Student Name" required>
+
+            <input type="text" name="roll_no"
+            placeholder="Roll Number" required>
+
+            <input type="text" name="department"
+            placeholder="Department" required>
+
+            <input type="email" name="email"
+            placeholder="Email Address" required>
+
+            <button type="submit">Add Student</button>
+
+        </form>
+
+    </section>
+
+    <section class="table-section">
+
+        <h2>Student Records</h2>
+
+        {% if students %}
+
+        <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Roll Number</th>
+                    <th>Department</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+                    <td>{{ student['id'] }}</td>
+                    <td>{{ student['name'] }}</td>
+                    <td>{{ student['roll_no'] }}</td>
+                    <td>{{ student['department'] }}</td>
+                    <td>{{ student['email'] }}</td>
+
+                    <td>
+                        <a href="/edit/{{ student['id'] }}"
+                        class="edit-btn">Edit</a>
+
+                        <a href="/delete/{{ student['id'] }}"
+                        class="delete-btn">Delete</a>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">No student records available. Add your first student!</p>
+
+        {% endif %}
+
+    </section>
+
+    <footer>
+        <p>Student Management System | Python Flask Project</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

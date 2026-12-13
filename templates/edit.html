@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Update Student Details</h1>
+        <p>Edit the student information below</p>
+    </header>
+
+    {% if student %}
+
+    <section class="form-section">
+
+        <form method="POST">
+
+            <input type="text" name="name"
+            value="{{ student['name'] }}" required>
+
+            <input type="text" name="roll_no"
+            value="{{ student['roll_no'] }}" required>
+
+            <input type="text" name="department"
+            value="{{ student['department'] }}" required>
+
+            <input type="email" name="email"
+            value="{{ student['email'] }}" required>
+
+            <button type="submit">Update Student</button>
+
+            <a href="/" class="back-btn">Back to Home</a>
+
+        </form>
+
+    </section>
+
+    {% else %}
+
+    <p class="empty">Student record not found.</p>
+    <a href="/" class="back-btn">Back to Home</a>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
